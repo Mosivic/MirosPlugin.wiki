@@ -4,6 +4,7 @@
 3. OneStateLite, 为OneState的轻量版, 去除了多状态, 同时只能处于一种状态中.
 
 ## StateMachine
+### 定义状态
 * 添加状态机与状态节点,状态节点继承StateTask类:
 * ![image](https://user-images.githubusercontent.com/32808744/168814046-6a2a913c-4d7b-46ac-8cf9-63cc3de0c3d8.png)
 * 编辑状态节点脚本
@@ -18,9 +19,16 @@ _physics_process_task(delta):
 # 变化帧率执行状态认为
 _process_task(_elta):
 ```
-
+### 切换状态
+``` gdscript
+onready var machine = $StateMachine
+# 切换指定状态
+machine.select("Idle")
+# 回退到上层状态
+mahine.back() 
+```
 ## OneState
-
+### 定义状态
 ``` gdscript
 onready var one_state = $OneState
 
@@ -58,6 +66,16 @@ func attack_over():
 func test():
 	print("Idle/Run/Attack?")
 ```
+### 切换状态
+``` gdscript
+# 切换到指定状态
+one_state.change_state(["idle"])
+# 移除当前状态中的单个状态
+remove_single_state("Idle):
+# 添加单个状态进入当前状态
+add_single_state("Run):
+```
+
 ## OneStateLite
 使用如OneState,但只能绑定单状态
 ``` gdscript
@@ -79,4 +97,9 @@ func run():
 
 func attack():
 	animation_player.play("attack")
+```
+### 切换状态
+``` gdscript
+# 切换到指定状态
+one_state.change_state(["idle"])
 ```
