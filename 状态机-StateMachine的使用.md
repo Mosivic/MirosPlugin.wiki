@@ -71,9 +71,9 @@ func test():
 # 切换到指定状态
 one_state.change_state(["idle"])
 # 移除当前状态中的单个状态
-remove_single_state("Idle):
+remove_single_state("Idle)
 # 添加单个状态进入当前状态
-add_single_state("Run):
+add_single_state("Run)
 ```
 
 ## OneStateLite
