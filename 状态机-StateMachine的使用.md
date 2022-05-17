@@ -3,6 +3,8 @@
 2. OneState,能够快速创建状态机, 将该节点添加为子节点, 然后在单脚本中绑定状态函数, 特点是可以多个状态共存, 快速使用.
 3. OneStateLite, 为OneState的轻量版, 去除了多状态, 同时只能处于一种状态中.
 
+从性能上看 StateMachine > OneStateLite >= OneState
+
 ## StateMachine
 ### 定义状态
 * 添加状态机与状态节点,状态节点继承StateTask类:
